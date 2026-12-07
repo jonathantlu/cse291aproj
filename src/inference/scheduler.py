@@ -109,9 +109,12 @@ class SlotAware(Scheduler):
     # Additional room is created by erasing free slots leftover memory, then 
     # idle agent task slots (LRU)
 
-    def __init__(self, client, clock, k=BASE["slots"], retain=True, n_slots=BASE["slots"], pool=BASE["ctx"]):
+    def __init__(self, client, clock, k=BASE["slots"], retain=True, n_slots=BASE["slots"], pool=BASE["ctx"],
+                 fill=None):
         super().__init__(client, clock)
         self.retain = retain
+        self.fill = fill  # None: any request may evict. Else a new task starts only while
+                          # tasks in progress hold less than this share of the pool
         self.budget = pool - 256
         self.k = min(k, n_slots)
         self.slots = [dict(tokens=0, owner=None, state="free", key=None, last=0.0) for _ in range(n_slots)]
@@ -123,9 +126,13 @@ class SlotAware(Scheduler):
         self.q.append(req)
 
     # returns (chosen slot, slots to erase)
-    def _plan(self, req):
+    def _plan(self, req, protect=False):
         if req["need"] > self.budget:  # request is too big
             return (None, [])
+        if protect:  # a new task may not crowd out tasks in progress
+            held = sum(s["tokens"] for s in self.slots if s["state"] in ("running", "idle"))
+            if held and held + req["need"] > self.fill * self.budget:  # alone, it may always start
+                return None
 
         free = [i for i, s in enumerate(self.slots) if s["state"] == "free"]
         idle = [i for i, s in enumerate(self.slots) if s["state"] == "idle"]
@@ -134,7 +141,7 @@ class SlotAware(Scheduler):
         if slot is None:
             same = [i for i in free if self.slots[i]["key"] == req["key"]]
             empty = [i for i in free if self.slots[i]["tokens"] == 0]
-            pick = same or empty or free or idle
+            pick = same or empty or free or ([] if protect else idle)
             if not pick:
                 return None
             slot = min(pick, key = lambda x: self.slots[x]["last"])
@@ -143,7 +150,9 @@ class SlotAware(Scheduler):
         needed = req["need"] - self.slots[slot]["tokens"]
         erase = []
         if used + needed > self.budget:
-            candidates = sorted(free, key = lambda x: self.slots[x]["last"]) + sorted(idle, key = lambda x: self.slots[x]["last"])
+            candidates = sorted(free, key = lambda x: self.slots[x]["last"])
+            if not protect:
+                candidates += sorted(idle, key = lambda x: self.slots[x]["last"])
             for i in candidates:
                 if i == slot or self.slots[i]["tokens"] == 0:
                     continue
@@ -186,12 +195,19 @@ class SlotAware(Scheduler):
         if not self.q or self.running >= self.k:
             return None
         
-        plan = self._plan(self.q[0])
-        if plan is not None:
-            self.running += 1
-            req = self.q.popleft()
-            self._apply(req, *plan)
-            return req
+        if self.fill is None:
+            order = [self.q[0]]  # strict FIFO
+        else:  # next steps of tasks in progress first, then only the oldest new task (so none starves)
+            order = [r for r in self.q if r["step"] > 0] + [r for r in self.q if r["step"] == 0][:1]
+
+        for req in order:
+            protect = self.fill is not None and req["step"] == 0
+            plan = self._plan(req, protect)
+            if plan is not None:
+                self.q.remove(req)
+                self.running += 1
+                self._apply(req, *plan)
+                return req
         return None
 
     # calculate how many tokens the request needs in total
@@ -240,4 +256,8 @@ class SlotDiscard(SlotAware):
     def __init__(self, client, clock, k=BASE["slots"], **kw):
         super().__init__(client, clock, k, retain=False, **kw)
 
-POLICIES = {"fifo": FIFO, "slot": SlotAware, "slot_discard": SlotDiscard}
+class SlotReserve(SlotAware):
+    def __init__(self, client, clock, k=BASE["slots"], **kw):
+        super().__init__(client, clock, k, fill=0.6, **kw)
+
+POLICIES = {"fifo": FIFO, "slot": SlotAware, "slot_discard": SlotDiscard, "slot_reserve": SlotReserve}

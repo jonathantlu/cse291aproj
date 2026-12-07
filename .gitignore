@@ -1,7 +1,7 @@
 data/corpus/python_docs/*
 llama-b11669/*
 models/*
-results/*
+results/**/server.log
 !.gitkeep
 
 server.log

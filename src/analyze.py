@@ -90,6 +90,7 @@ def run_metrics(run):
         "cache_hit": 1 - good["prefill_n"].sum() / prompt_total if prompt_total else np.nan,
         "batch_per_decode": np.nan, "peak_kv_slots": np.nan,
         "overhead_ms": 1000 * good["t_before_queue"].mean() if "t_before_queue" in good else np.nan,
+        "out_ratio": good["decode_n"].sum() / good["n_out"].sum(),  # 1.0 = every output reached its requested length
     }
     m["t_other"] = b.latency.mean() - m["t_queue"] - m["t_prefill"] - m["t_decode"] - m["t_tool"]
     if not tel.empty:

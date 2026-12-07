@@ -1,0 +1,61 @@
+task_id,type,start,steps,steps_done,tool_s,status,error,end,latency
+short_short_001,short_short,0.01993190000212053,1,1,0.0,ok,,10.560690099999192,10.540758199997072
+short_short_002,short_short,0.019944700004998595,1,1,0.0,ok,,13.999658900000213,13.979714199995215
+short_long_005,short_long,0.01991719999932684,1,1,0.0,ok,,15.032140200004505,15.012223000005179
+short_long_006,short_long,0.0199408000044059,1,1,0.0,ok,,22.37666629999876,22.356725499994354
+agent_short_024,agent_short,0.01695560000371188,3,3,5.49,ok,,49.26104070000292,49.24408509999921
+agent_short_032,agent_short,0.0199267999996664,3,3,3.46,ok,,61.39244860000326,61.3725218000036
+agent_short_027,agent_short,0.0199579000036465,3,3,7.08,ok,,72.8763414999994,72.85638359999575
+agent_short_031,agent_short,0.017636299999139737,4,4,8.34,ok,,79.99783880000177,79.98020250000263
+agent_short_020,agent_short,0.019949200002884027,4,4,5.82,ok,,89.55438320000394,89.53443400000106
+agent_short_028,agent_short,0.019936800003051758,4,4,7.47,ok,,92.21643549999862,92.19649869999557
+agent_short_014,agent_short,0.018286900005477946,5,5,10.389999999999999,ok,,99.82332339999994,99.80503649999446
+agent_short_034,agent_short,15.032142200005183,4,4,3.75,ok,,114.21365109999897,99.18150889999379
+agent_short_015,agent_short,49.2610427000036,3,3,2.98,ok,,129.95550750000257,80.69446479999897
+short_long_004,short_long,99.82332529999985,1,1,0.0,ok,,135.83189230000426,36.008567000004405
+agent_short_037,agent_short,61.39245089999895,3,3,5.5,ok,,154.86855460000515,93.4761037000062
+agent_short_012,agent_short,22.3766684000002,5,5,6.51,ok,,158.067349500001,135.6906811000008
+long_short_009,long_short,135.831895000003,1,1,0.0,ok,,166.34283960000175,30.510944599998766
+long_short_008,long_short,158.06735219999973,1,1,0.0,ok,,191.35323770000105,33.285885500001314
+agent_short_026,agent_short,72.87634490000346,4,4,5.11,ok,,209.93008009999903,137.05373519999557
+short_short_000,short_short,191.35324019999825,1,1,0.0,ok,,224.7397501000014,33.38650990000315
+agent_short_023,agent_short,114.21365309999965,4,4,2.6999999999999997,ok,,266.3087927000015,152.09513960000186
+agent_long_059,agent_long,0.01995370000076946,11,8,19.48,failed,"RuntimeError('500: {""error"":{""code"":500,""message"":""Context size has been exceeded."",""type"":""server_error""}}')",269.1340860000055,269.1141323000047
+agent_long_039,agent_long,10.56069220000063,10,8,17.69,failed,"RuntimeError('500: {""error"":{""code"":500,""message"":""Context size has been exceeded."",""type"":""server_error""}}')",269.13603650000005,258.5753442999994
+agent_long_045,agent_long,0.016253200003120583,11,9,23.299999999999997,failed,"RuntimeError('500: {""error"":{""code"":500,""message"":""Context size has been exceeded."",""type"":""server_error""}}')",269.1376811000009,269.1214278999978
+agent_short_017,agent_short,166.34284209999896,4,2,3.1799999999999997,failed,"RuntimeError('500: {""error"":{""code"":500,""message"":""Context size has been exceeded."",""type"":""server_error""}}')",269.14095810000435,102.7981160000054
+agent_long_052,agent_long,79.99784100000397,12,5,10.76,failed,"RuntimeError('500: {""error"":{""code"":500,""message"":""Context size has been exceeded."",""type"":""server_error""}}')",290.30739370000083,210.30955269999686
+agent_long_044,agent_long,0.019900600003893487,10,9,21.78,failed,"RuntimeError('500: {""error"":{""code"":500,""message"":""Context size has been exceeded."",""type"":""server_error""}}')",290.3088269,290.2889262999961
+agent_long_048,agent_long,13.999660800000129,12,8,18.19,failed,"RuntimeError('500: {""error"":{""code"":500,""message"":""Context size has been exceeded."",""type"":""server_error""}}')",290.3110247000004,276.3113639000003
+agent_long_046,agent_long,0.019911700001102872,10,9,16.340000000000003,failed,"RuntimeError('500: {""error"":{""code"":500,""message"":""Context size has been exceeded."",""type"":""server_error""}}')",290.31230170000345,290.29239000000234
+long_short_010,long_short,290.30739800000447,1,1,0.0,ok,,312.34002950000286,22.032631499998388
+long_short_011,long_short,290.30882950000523,1,1,0.0,ok,,317.7418758999993,27.433046399994055
+short_short_003,short_short,290.3110283999995,1,1,0.0,ok,,320.54575370000384,30.234725300004357
+agent_long_056,agent_long,0.01992180000524968,12,12,20.66,ok,,352.4743310000049,352.45440919999965
+agent_short_025,agent_short,269.1409599000035,4,4,6.15,ok,,409.96967030000087,140.82871039999736
+agent_short_035,agent_short,312.3400325000039,3,3,4.7,ok,,413.3585679000025,101.01853539999865
+agent_short_029,agent_short,266.30879500000447,5,5,7.959999999999999,ok,,434.5033526000043,168.19455759999983
+agent_short_018,agent_short,269.13769210000464,5,5,5.37,ok,,442.661866800001,173.52417469999637
+agent_short_021,agent_short,269.13408970000455,5,5,9.71,ok,,445.21715029999905,176.0830605999945
+agent_long_040,agent_long,92.2164397000015,12,10,26.25,failed,"RuntimeError('500: {""error"":{""code"":500,""message"":""Context size has been exceeded."",""type"":""server_error""}}')",466.3215812000053,374.1051415000038
+agent_long_054,agent_long,224.73975240000436,11,6,15.59,failed,"RuntimeError('500: {""error"":{""code"":500,""message"":""Context size has been exceeded."",""type"":""server_error""}}')",466.3236004999999,241.58384809999552
+agent_long_055,agent_long,89.55438549999963,11,10,22.7,failed,"RuntimeError('500: {""error"":{""code"":500,""message"":""Context size has been exceeded."",""type"":""server_error""}}')",466.32473720000417,376.77035170000454
+agent_short_019,agent_short,320.545755500003,4,3,6.74,failed,"RuntimeError('500: {""error"":{""code"":500,""message"":""Context size has been exceeded."",""type"":""server_error""}}')",466.32651170000463,145.78075620000163
+short_long_007,short_long,434.5033556999988,1,1,0.0,ok,,490.4235020000051,55.92014630000631
+agent_short_036,agent_short,352.4743337000036,4,4,5.95,ok,,498.1774444000039,145.70311070000025
+agent_short_013,agent_short,413.3585699000032,3,3,4.1499999999999995,ok,,532.9820792000028,119.62350929999957
+agent_long_051,agent_long,154.86855669999932,12,10,22.57,failed,"RuntimeError('500: {""error"":{""code"":500,""message"":""Context size has been exceeded."",""type"":""server_error""}}')",552.2810705000011,397.41251380000176
+agent_short_016,agent_short,409.9696724000023,4,3,6.62,failed,"RuntimeError('500: {""error"":{""code"":500,""message"":""Context size has been exceeded."",""type"":""server_error""}}')",552.2837504000054,142.31407800000306
+agent_long_043,agent_long,129.95551340000384,12,11,20.849999999999998,failed,"RuntimeError('500: {""error"":{""code"":500,""message"":""Context size has been exceeded."",""type"":""server_error""}}')",552.2841012999997,422.3285878999959
+agent_long_050,agent_long,209.93008280000504,11,9,20.599999999999994,failed,"RuntimeError('500: {""error"":{""code"":500,""message"":""Context size has been exceeded."",""type"":""server_error""}}')",552.2878729000004,342.3577900999953
+agent_short_022,agent_short,466.3236040000047,4,4,8.76,ok,,599.1834464999993,132.85984249999456
+agent_short_033,agent_short,498.1774465999988,3,3,4.64,ok,,602.8609032000022,104.68345660000341
+agent_short_030,agent_short,466.3247408000025,5,4,10.959999999999999,failed,"RuntimeError('500: {""error"":{""code"":500,""message"":""Context size has been exceeded."",""type"":""server_error""}}')",620.561738000004,154.2369972000015
+agent_long_049,agent_long,317.7418797999999,10,9,20.81,failed,"RuntimeError('500: {""error"":{""code"":500,""message"":""Context size has been exceeded."",""type"":""server_error""}}')",620.5631638999985,302.8212840999986
+agent_long_038,agent_long,442.66186920000473,11,5,10.01,failed,"RuntimeError('500: {""error"":{""code"":500,""message"":""Context size has been exceeded."",""type"":""server_error""}}')",620.5655247000032,177.90365549999842
+agent_long_058,agent_long,269.1360429999986,11,10,19.139999999999997,failed,"RuntimeError('500: {""error"":{""code"":500,""message"":""Context size has been exceeded."",""type"":""server_error""}}')",620.5665301000045,351.43048710000585
+agent_long_053,agent_long,466.32651389999955,11,6,12.790000000000001,failed,"RuntimeError('500: {""error"":{""code"":500,""message"":""Context size has been exceeded."",""type"":""server_error""}}')",650.7391394000006,184.412625500001
+agent_long_041,agent_long,445.21715390000463,10,6,12.32,failed,"RuntimeError('500: {""error"":{""code"":500,""message"":""Context size has been exceeded."",""type"":""server_error""}}')",650.7428661000013,205.52571219999663
+agent_long_042,agent_long,290.3123043000014,12,11,24.480000000000004,failed,"RuntimeError('500: {""error"":{""code"":500,""message"":""Context size has been exceeded."",""type"":""server_error""}}')",650.7432136999996,360.4309093999982
+agent_long_047,agent_long,490.42350440000155,11,6,8.1,failed,"RuntimeError('500: {""error"":{""code"":500,""message"":""Context size has been exceeded."",""type"":""server_error""}}')",650.7443303000036,160.3208259000021
+agent_long_057,agent_long,466.3215866000028,12,12,22.58,ok,,674.4806742000001,208.1590875999973

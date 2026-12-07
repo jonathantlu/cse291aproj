@@ -4,13 +4,14 @@ import json, random
 import pandas as pd
 from experiments import WORKLOADS, RESULTS
 
-LOADS = [50, 80, 100, 120]      # % of FIFO's best throughput
+LOADS = [50, 80, 100, 120, 160]  # % of FIFO's best throughput
 N_TASKS = 40
 
 runs = pd.read_csv(RESULTS / "runs.csv")
 plan = []
 for mix in ["light", "mixed", "agent_heavy"]:
-    e1 = runs[(runs.experiment == "E1") & (runs.replica == f"{mix}_670") & (runs.users > 1)]
+    e1 = runs[(runs.experiment == "E1") & (runs.replica == f"{mix}_670") & (runs.users > 1)
+              & (runs.failed == 0)]
     best = e1.sort_values("tasks_per_min").iloc[-1]  # FIFO's best K and its throughput
     tasks = json.loads((WORKLOADS / f"{mix}_670.json").read_text(encoding="utf-8"))[:N_TASKS]
     for load in LOADS:

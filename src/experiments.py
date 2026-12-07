@@ -24,6 +24,7 @@ def open_loop(reps):
         w = str(WORKLOADS / p["workload"])
         specs.append(dict(workload=w, k=p["best_k"], profile="default", users=0, policy="fifo"))
         specs.append(dict(workload=w, k=16, profile="default", users=0, policy="slot"))
+        specs.append(dict(workload=w, k=16, profile="default", users=0, policy="slot_reserve"))
     return specs
 
 EXPERIMENTS = {
@@ -38,7 +39,8 @@ EXPERIMENTS = {
     # reusable prefixes (shared vs unique system prompt)
     "E4": lambda reps: runs(["agent_heavy", "unique_system"], [2, 4], reps),
     "P1": lambda reps: (runs(["light", "mixed", "agent_heavy"], [16], reps, policy="slot")
-                       + runs(["light", "mixed", "agent_heavy"], [16], reps, policy="slot_discard")),
+                       + runs(["light", "mixed", "agent_heavy"], [16], reps, policy="slot_discard")
+                       + runs(["light", "mixed", "agent_heavy"], [16], reps, policy="slot_reserve")),
     "P2": open_loop,
 }
 

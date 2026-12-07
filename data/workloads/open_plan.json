@@ -1,0 +1,62 @@
+[
+  {
+    "workload": "light_load50_670.json",
+    "best_k": 4
+  },
+  {
+    "workload": "light_load80_670.json",
+    "best_k": 4
+  },
+  {
+    "workload": "light_load100_670.json",
+    "best_k": 4
+  },
+  {
+    "workload": "light_load120_670.json",
+    "best_k": 4
+  },
+  {
+    "workload": "light_load160_670.json",
+    "best_k": 4
+  },
+  {
+    "workload": "mixed_load50_670.json",
+    "best_k": 2
+  },
+  {
+    "workload": "mixed_load80_670.json",
+    "best_k": 2
+  },
+  {
+    "workload": "mixed_load100_670.json",
+    "best_k": 2
+  },
+  {
+    "workload": "mixed_load120_670.json",
+    "best_k": 2
+  },
+  {
+    "workload": "mixed_load160_670.json",
+    "best_k": 2
+  },
+  {
+    "workload": "agent_heavy_load50_670.json",
+    "best_k": 2
+  },
+  {
+    "workload": "agent_heavy_load80_670.json",
+    "best_k": 2
+  },
+  {
+    "workload": "agent_heavy_load100_670.json",
+    "best_k": 2
+  },
+  {
+    "workload": "agent_heavy_load120_670.json",
+    "best_k": 2
+  },
+  {
+    "workload": "agent_heavy_load160_670.json",
+    "best_k": 2
+  }
+]
