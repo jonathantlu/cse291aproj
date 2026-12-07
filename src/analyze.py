@@ -91,6 +91,8 @@ def run_metrics(run):
         "batch_per_decode": np.nan, "peak_kv_slots": np.nan,
         "overhead_ms": 1000 * good["t_before_queue"].mean() if "t_before_queue" in good else np.nan,
         "out_ratio": good["decode_n"].sum() / good["n_out"].sum(),  # 1.0 = every output reached its requested length
+        # in-progress contexts erased to make room, per request (only the slot policies log this)
+        "evict_rate": reqs["evicted"].dropna().apply(len).mean() if "evicted" in reqs else np.nan,
     }
     m["t_other"] = b.latency.mean() - m["t_queue"] - m["t_prefill"] - m["t_decode"] - m["t_tool"]
     if not tel.empty:

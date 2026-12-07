@@ -2,6 +2,7 @@ data/corpus/python_docs/*
 llama-b11669/*
 models/*
 results/**/server.log
+results/slot_cache/*
 !.gitkeep
 
 server.log

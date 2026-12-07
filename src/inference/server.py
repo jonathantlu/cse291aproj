@@ -15,7 +15,6 @@ SLOT_DIR = ROOT / "results" / "slot_cache"
 BASE = dict(ctx=20480, slots=16, cache_ram=0)   # main configuration
 PROFILES = {
     "default": {},
-    "nocache": dict(cache_ram=0),                  # no RAM prompt cache
     **{f"c{c // 1024}k": dict(ctx=c) for c in (8192, 12288, 16384, 20480)},   # pool size
 }
 

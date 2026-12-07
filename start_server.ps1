@@ -5,8 +5,8 @@
   -c 20480 `
   -np 16 `
   --kv-unified `
+  --slot-save-path .\results\slot_cache `
+  --cache-ram 0 `
   --metrics `
   --host 127.0.0.1 `
-  --port 8080 `
-  --cache-ram 0 `
-  --log-file .\server.log
+  --port 8080

@@ -687,11 +687,6 @@ REF,agent_heavy,default,fifo,1,1,agent_heavy_670,agent_short,26,0,20.02963120000
 REF,agent_heavy,default,fifo,1,1,agent_heavy_670,long_short,4,0,4.280391100000543,4.614186369999516,1.0
 REF,agent_heavy,default,fifo,1,1,agent_heavy_670,short_long,4,0,6.434184050000113,8.09733703000029,1.0
 REF,agent_heavy,default,fifo,1,1,agent_heavy_670,short_short,4,0,1.6824166000001242,1.9884971799994218,1.0
-REF,agent_heavy,nocache,fifo,1,1,agent_heavy_670,agent_long,22,0,54.10660294999991,61.56251897000029,1.0
-REF,agent_heavy,nocache,fifo,1,1,agent_heavy_670,agent_short,26,0,19.9403898999999,27.486887100000107,1.0
-REF,agent_heavy,nocache,fifo,1,1,agent_heavy_670,long_short,4,0,4.244916549999971,4.6769246849998805,1.0
-REF,agent_heavy,nocache,fifo,1,1,agent_heavy_670,short_long,4,0,6.413863349999929,8.086177264999877,1.0
-REF,agent_heavy,nocache,fifo,1,1,agent_heavy_670,short_short,4,0,1.6750297999997201,2.0065272099998537,1.0
 REF,light,default,fifo,1,1,light_670,agent_short,15,0,17.916278000000602,27.225819390000193,1.0
 REF,light,default,fifo,1,1,light_670,long_short,8,0,4.165695950000554,5.352446185000098,1.0
 REF,light,default,fifo,1,1,light_670,short_long,8,0,8.448245600000064,9.891059434999898,1.0
