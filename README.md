@@ -2,7 +2,7 @@
 Team 12: Jonathan Lu
 
 Admission and scheduling for agent workloads on a single 8 GB GPU. Phase 1 characterizes a
-fixed-concurrency FIFO scheduler, Phase 2 adds memory-aware policies, ending in **Slot Reserved**
+fixed-concurrency FIFO scheduler, Phase 2 adds memory-aware policies, ending in **Reserved**
 (`slot_reserve`), which admits new tasks only when the KV cache is below a certain
 threshold to allow existing tasks room to grow, retains each task's KV in its reserved slot, and
 gives continuing steps priority.
@@ -46,7 +46,7 @@ CSE291a/
 ```
 
 ## Usage
-The raw measurements are committed, so the analysis and figures can be by running only the last two commands.
+The raw measurements are committed, so the analysis and figures can be reproduced by running only the last two commands.
 
 From `src/`:
 
@@ -107,7 +107,7 @@ Each workload file is a shuffled list of tasks, generated in three replicas
 - **Closed loop:** 16 simulated users each repeatedly take the next task and run it to completion.
 - **Open loop:** `arrivals.py` takes the first 40 tasks of each `_670` mix and gives them Poisson
 arrival times at 50, 80, 100, 120 and 160% of FIFO's best zero-failure throughput from E1
-(`<mix>_load<P>_670.json`). Each task starts at is queued at its arrival time.
+(`<mix>_load<P>_670.json`). Each task is queued at its arrival time.
 
 ## Policies
 
