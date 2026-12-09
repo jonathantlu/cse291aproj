@@ -26,7 +26,7 @@ def fig_e1(summary, out):
     e1 = summary[(summary.experiment == "E1") & (summary.users > 1)]
     panels = [("tasks_per_min", 1, "Throughput (tasks/min)"), ("lat_p95", 1, "p95 latency (s)"),
               ("fail_rate", 100, "Failed tasks (%)"), ("peak_kv_active", 1 / 1000, "Peak KV (k tokens)")]
-    workloads = [("light", "Light"), ("mixed", "Mixed"), ("agent_heavy", "Agent-heavy")]
+    workloads = [("light", "Light"), ("mixed", "Mixed"), ("agent_heavy", "Agent Heavy")]
 
     fig, axs = plt.subplots(2, 2, figsize=(WIDTH, 3.2), sharex=True)
     for ax, (col, scale, title) in zip(axs.flat, panels):
