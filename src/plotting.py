@@ -101,15 +101,16 @@ def fig_closed(summary, out):
               ("lat_p95", "(c) p95 latency (s)")]
     x, w = np.arange(len(MIXES)), 0.8 / len(POLICIES)
 
-    fig, axs = plt.subplots(1, 3, figsize=(2 * WIDTH, 2.0))
-    for ax, (col, title) in zip(axs, panels):
+    fig, axs = plt.subplots(2, 2, figsize=(WIDTH, 3.2))
+    for ax, (col, title) in zip(axs.flat, panels):
         for i, (p, name) in enumerate(POLICIES):
             g = rows[rows.policy == p].set_index("workload").loc[[m for m, _ in MIXES]]
             ax.bar(x + (i - 1.5) * w, g[col], w, yerr=errorbars(g, col, 1), capsize=1.5, label=name)
-        ax.set_xticks(x, [n for _, n in MIXES])
+        ax.set_xticks(x, [n.replace(" ", "\n") for _, n in MIXES])   # "Agent Heavy" on two lines
         ax.set_title(title)
-    fig.legend(*axs[0].get_legend_handles_labels(), loc="upper center", ncol=4, fontsize=6, frameon=False)
-    fig.tight_layout(rect=(0, 0, 1, 0.9))
+    axs[1, 1].axis("off")   # the empty fourth panel holds the legend
+    axs[1, 1].legend(*axs[0, 0].get_legend_handles_labels(), loc="center")
+    fig.tight_layout()
     fig.savefig(out / "fig_closed.png", dpi=300)
     plt.close(fig)
 
@@ -118,18 +119,20 @@ def fig_breakdown(summary, out):
     # where each task's time goes, per policy
     rows = pd.concat([fifo_best(summary), summary[summary.experiment == "P1"]])
 
-    fig, axs = plt.subplots(1, 3, figsize=(2 * WIDTH, 2.0))
-    for ax, (m, name) in zip(axs, MIXES):
+    fig, axs = plt.subplots(2, 2, figsize=(WIDTH, 3.2))
+    for ax, (m, name) in zip(axs.flat, MIXES):
         g = rows[rows.workload == m].set_index("policy").loc[[p for p, _ in POLICIES]]
         x, bottom = np.arange(len(g)), np.zeros(len(g))
         for col, part in [("t_queue", "Queue"), ("t_prefill", "Prefill"), ("t_decode", "Decode"), ("t_tool", "Tool")]:
             ax.bar(x, g[col], bottom=bottom, label=part)
             bottom += g[col].to_numpy()
-        ax.set_xticks(x, [n for _, n in POLICIES], fontsize=6)
+        ax.set_xticks(x, [n for _, n in POLICIES], rotation=30, ha="right", fontsize=6)
         ax.set_title(name)
-    axs[0].set_ylabel("Seconds per task")
-    fig.legend(*axs[0].get_legend_handles_labels(), loc="upper center", ncol=4, fontsize=6, frameon=False)
-    fig.tight_layout(rect=(0, 0, 1, 0.9))
+    axs[0, 0].set_ylabel("Seconds per task")
+    axs[1, 0].set_ylabel("Seconds per task")
+    axs[1, 1].axis("off")
+    axs[1, 1].legend(*axs[0, 0].get_legend_handles_labels(), loc="center")
+    fig.tight_layout()
     fig.savefig(out / "fig_breakdown.png", dpi=300)
     plt.close(fig)
 
@@ -137,21 +140,22 @@ def fig_breakdown(summary, out):
 def fig_memory(summary, out):
     # how each policy uses the KV pool: reuse, evictions of in-progress contexts, and peak occupancy
     rows = pd.concat([fifo_best(summary), summary[summary.experiment == "P1"]])
-    panels = [("cache_hit", 100, "(a) Cache hit (%)"), ("evict_rate", 100, "(b) Evictions per 100 requests"),
+    panels = [("cache_hit", 100, "(a) Cache hit (%)"), ("evict_rate", 100, "(b) Evictions per 100 req."),
               ("peak_kv_active", 1 / 1000, "(c) Peak active KV (k tokens)")]
     x, w = np.arange(len(MIXES)), 0.8 / len(POLICIES)
 
-    fig, axs = plt.subplots(1, 3, figsize=(2 * WIDTH, 2.0))
-    for ax, (col, scale, title) in zip(axs, panels):
+    fig, axs = plt.subplots(2, 2, figsize=(WIDTH, 3.2))
+    for ax, (col, scale, title) in zip(axs.flat, panels):
         for i, (p, name) in enumerate(POLICIES):
             g = rows[rows.policy == p].set_index("workload").loc[[m for m, _ in MIXES]]
             ax.bar(x + (i - 1.5) * w, g[col] * scale, w, label=name)
-        ax.set_xticks(x, [n for _, n in MIXES])
+        ax.set_xticks(x, [n.replace(" ", "\n") for _, n in MIXES])   # "Agent Heavy" on two lines
         ax.set_title(title)
-    axs[0].set_ylim(0, 100)
-    axs[2].axhline(KV_CAPACITY / 1000, color="gray", linestyle="--", linewidth=1)   # the KV pool
-    fig.legend(*axs[0].get_legend_handles_labels(), loc="upper center", ncol=4, fontsize=6, frameon=False)
-    fig.tight_layout(rect=(0, 0, 1, 0.9))
+    axs[0, 0].set_ylim(0, 100)
+    axs[1, 0].axhline(KV_CAPACITY / 1000, color="gray", linestyle="--", linewidth=1)   # the KV pool
+    axs[1, 1].axis("off")
+    axs[1, 1].legend(*axs[0, 0].get_legend_handles_labels(), loc="center")
+    fig.tight_layout()
     fig.savefig(out / "fig_memory.png", dpi=300)
     plt.close(fig)
 
@@ -160,7 +164,7 @@ def fig_load(summary, out):
     p2 = summary[summary.experiment == "P2"].copy()
     p2["mix"] = p2.workload.str.replace(r"_load\d+", "", regex=True)
     p2["load"] = p2.workload.str.extract(r"load(\d+)")[0].astype(int)
- 
+
     fig, axs = plt.subplots(2, 3, figsize=(2 * WIDTH, 3.2))
     for j, (m, name) in enumerate(MIXES):
         for p, label in POLICIES[:3]:
@@ -179,6 +183,7 @@ def fig_load(summary, out):
     fig.tight_layout()
     fig.savefig(out / "fig_load.png", dpi=300)
     plt.close(fig)
+
 
 def main():
     ap = argparse.ArgumentParser()
